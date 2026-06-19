@@ -11,22 +11,22 @@
   },
   "line_range_status": "verified",
   "test_execution": {
-    "build_command": "gcc -std=c11 -Wall -Wextra -Iinclude src/attitude_mode.c tests/test_pitch_search.c -o tests/test_pitch_search.exe",
+    "build_command": "gcc -std=c11 -Wall -Wextra -Iproject/include project/src/attitude_mode.c project/tests/test_pitch_search.c -o project/tests/test_pitch_search.exe",
     "test_command": ".\\tests\\test_pitch_search.exe",
     "test_result": "passed",
     "test_output": "All pitch search mode tests passed."
   },
   "artifacts": [
     {
-      "file": "include/attitude_mode.h",
+      "file": "project/include/attitude_mode.h",
       "type": "header"
     },
     {
-      "file": "src/attitude_mode.c",
+      "file": "project/src/attitude_mode.c",
       "type": "implementation"
     },
     {
-      "file": "tests/test_pitch_search.c",
+      "file": "project/tests/test_pitch_search.c",
       "type": "unit_test"
     }
   ],
@@ -38,7 +38,7 @@
       "trace_marker": "TRACE: XX-FREQ5-2.1",
       "code_locations": [
         {
-          "file": "include/attitude_mode.h",
+          "file": "project/include/attitude_mode.h",
           "function": null,
           "type": "enum_value",
           "symbol_or_expression": "SAT_MODE_PASM",
@@ -48,7 +48,7 @@
           ]
         },
         {
-          "file": "include/attitude_mode.h",
+          "file": "project/include/attitude_mode.h",
           "function": null,
           "type": "struct_field",
           "symbol_or_expression": "AttitudeContext.bSubMode",
@@ -58,7 +58,7 @@
           ]
         },
         {
-          "file": "src/attitude_mode.c",
+          "file": "project/src/attitude_mode.c",
           "function": "Attitude_HandleMode",
           "type": "trace_marker_and_condition",
           "symbol_or_expression": "ctx->bSubMode == SAT_MODE_PASM",
@@ -68,7 +68,7 @@
           ]
         },
         {
-          "file": "src/attitude_mode.c",
+          "file": "project/src/attitude_mode.c",
           "function": "Attitude_HandleMode",
           "type": "function_call",
           "symbol_or_expression": "Attitude_HandlePitchSearchMode(ctx)",
@@ -80,7 +80,7 @@
       ],
       "tests": [
         {
-          "file": "tests/test_pitch_search.c",
+          "file": "project/tests/test_pitch_search.c",
           "function": "test_enter_pitch_search_from_pasm",
           "test_line_range": [
             7,
@@ -90,7 +90,7 @@
           "test_result": "passed"
         },
         {
-          "file": "tests/test_pitch_search.c",
+          "file": "project/tests/test_pitch_search.c",
           "function": "test_non_pasm_is_not_processed",
           "test_line_range": [
             48,
@@ -109,7 +109,7 @@
       "trace_marker": "TRACE: XX-FREQ5-2.2",
       "code_locations": [
         {
-          "file": "include/attitude_mode.h",
+          "file": "project/include/attitude_mode.h",
           "function": null,
           "type": "constant",
           "symbol_or_expression": "PITCH_SEARCH_PERIOD_MS",
@@ -119,7 +119,7 @@
           ]
         },
         {
-          "file": "src/attitude_mode.c",
+          "file": "project/src/attitude_mode.c",
           "function": "Attitude_HandlePitchSearchMode",
           "type": "trace_marker_and_function_contract",
           "symbol_or_expression": "PITCH_SEARCH_PERIOD_MS milliseconds",
@@ -131,7 +131,7 @@
       ],
       "tests": [
         {
-          "file": "tests/test_pitch_search.c",
+          "file": "project/tests/test_pitch_search.c",
           "function": "test_enter_pitch_search_from_pasm",
           "test_line_range": [
             7,
@@ -150,7 +150,7 @@
       "trace_marker": "TRACE: XX-FREQ5-2.3",
       "code_locations": [
         {
-          "file": "include/attitude_mode.h",
+          "file": "project/include/attitude_mode.h",
           "function": null,
           "type": "constant",
           "symbol_or_expression": "PITCH_SEARCH_RATE_Y_DEG_PER_SEC",
@@ -160,7 +160,7 @@
           ]
         },
         {
-          "file": "include/attitude_mode.h",
+          "file": "project/include/attitude_mode.h",
           "function": null,
           "type": "array_index",
           "symbol_or_expression": "AXIS_Y",
@@ -170,7 +170,7 @@
           ]
         },
         {
-          "file": "src/attitude_mode.c",
+          "file": "project/src/attitude_mode.c",
           "function": "SetPitchSearchControlTarget",
           "type": "trace_marker_and_assignment",
           "symbol_or_expression": "ctx->controlTarget.bodyRateCmdDegPerSec[AXIS_Y] = PITCH_SEARCH_RATE_Y_DEG_PER_SEC",
@@ -182,7 +182,7 @@
       ],
       "tests": [
         {
-          "file": "tests/test_pitch_search.c",
+          "file": "project/tests/test_pitch_search.c",
           "function": "test_pitch_search_sets_y_axis_rate",
           "test_line_range": [
             20,
@@ -201,7 +201,7 @@
       "trace_marker": "TRACE: XX-FREQ5-2.4",
       "code_locations": [
         {
-          "file": "include/attitude_mode.h",
+          "file": "project/include/attitude_mode.h",
           "function": null,
           "type": "struct_field",
           "symbol_or_expression": "AttitudeContext.dwModeTime",
@@ -211,7 +211,7 @@
           ]
         },
         {
-          "file": "src/attitude_mode.c",
+          "file": "project/src/attitude_mode.c",
           "function": "Attitude_HandlePitchSearchMode",
           "type": "trace_marker_and_increment",
           "symbol_or_expression": "ctx->dwModeTime++",
@@ -223,7 +223,7 @@
       ],
       "tests": [
         {
-          "file": "tests/test_pitch_search.c",
+          "file": "project/tests/test_pitch_search.c",
           "function": "test_mode_time_increments_each_call",
           "test_line_range": [
             35,
@@ -242,7 +242,7 @@
       "trace_marker": "TRACE: XX-FREQ5-2.5",
       "code_locations": [
         {
-          "file": "include/attitude_mode.h",
+          "file": "project/include/attitude_mode.h",
           "function": null,
           "type": "struct_field",
           "symbol_or_expression": "AttitudeContext.SP",
@@ -252,7 +252,7 @@
           ]
         },
         {
-          "file": "include/attitude_mode.h",
+          "file": "project/include/attitude_mode.h",
           "function": null,
           "type": "struct_field",
           "symbol_or_expression": "AttitudeContext.sunSensorRollAngleDeg",
@@ -262,7 +262,7 @@
           ]
         },
         {
-          "file": "include/attitude_mode.h",
+          "file": "project/include/attitude_mode.h",
           "function": null,
           "type": "constant",
           "symbol_or_expression": "PITCH_SEARCH_SUN_ROLL_THRESHOLD_DEG",
@@ -272,7 +272,7 @@
           ]
         },
         {
-          "file": "src/attitude_mode.c",
+          "file": "project/src/attitude_mode.c",
           "function": "Attitude_HandlePitchSearchMode",
           "type": "trace_marker_and_condition",
           "symbol_or_expression": "(ctx->SP == 1U) && (fabs(ctx->sunSensorRollAngleDeg) > PITCH_SEARCH_SUN_ROLL_THRESHOLD_DEG)",
@@ -282,7 +282,7 @@
           ]
         },
         {
-          "file": "src/attitude_mode.c",
+          "file": "project/src/attitude_mode.c",
           "function": "Attitude_HandlePitchSearchMode",
           "type": "increment",
           "symbol_or_expression": "ctx->dwCounter++",
@@ -294,7 +294,7 @@
       ],
       "tests": [
         {
-          "file": "tests/test_pitch_search.c",
+          "file": "project/tests/test_pitch_search.c",
           "function": "test_visible_sun_increments_counter",
           "test_line_range": [
             61,
@@ -304,7 +304,7 @@
           "test_result": "passed"
         },
         {
-          "file": "tests/test_pitch_search.c",
+          "file": "project/tests/test_pitch_search.c",
           "function": "test_negative_roll_angle_uses_absolute_value",
           "test_line_range": [
             75,
@@ -323,7 +323,7 @@
       "trace_marker": "TRACE: XX-FREQ5-2.6",
       "code_locations": [
         {
-          "file": "include/attitude_mode.h",
+          "file": "project/include/attitude_mode.h",
           "function": null,
           "type": "struct_field",
           "symbol_or_expression": "AttitudeContext.dwCounter",
@@ -333,7 +333,7 @@
           ]
         },
         {
-          "file": "src/attitude_mode.c",
+          "file": "project/src/attitude_mode.c",
           "function": "Attitude_HandlePitchSearchMode",
           "type": "trace_marker_and_assignment",
           "symbol_or_expression": "ctx->dwCounter = 0U",
@@ -345,7 +345,7 @@
       ],
       "tests": [
         {
-          "file": "tests/test_pitch_search.c",
+          "file": "project/tests/test_pitch_search.c",
           "function": "test_counter_resets_when_sp_is_zero",
           "test_line_range": [
             89,
@@ -355,7 +355,7 @@
           "test_result": "passed"
         },
         {
-          "file": "tests/test_pitch_search.c",
+          "file": "project/tests/test_pitch_search.c",
           "function": "test_counter_resets_when_angle_not_greater_than_one_degree",
           "test_line_range": [
             104,
@@ -374,7 +374,7 @@
       "trace_marker": "TRACE: XX-FREQ5-2.7",
       "code_locations": [
         {
-          "file": "include/attitude_mode.h",
+          "file": "project/include/attitude_mode.h",
           "function": null,
           "type": "enum_value",
           "symbol_or_expression": "SAT_MODE_CSM",
@@ -384,7 +384,7 @@
           ]
         },
         {
-          "file": "include/attitude_mode.h",
+          "file": "project/include/attitude_mode.h",
           "function": null,
           "type": "constant",
           "symbol_or_expression": "PITCH_SEARCH_VISIBLE_COUNTER_LIMIT",
@@ -394,7 +394,7 @@
           ]
         },
         {
-          "file": "src/attitude_mode.c",
+          "file": "project/src/attitude_mode.c",
           "function": "Attitude_HandlePitchSearchMode",
           "type": "trace_marker_and_condition",
           "symbol_or_expression": "ctx->dwCounter > PITCH_SEARCH_VISIBLE_COUNTER_LIMIT",
@@ -404,7 +404,7 @@
           ]
         },
         {
-          "file": "src/attitude_mode.c",
+          "file": "project/src/attitude_mode.c",
           "function": "Attitude_HandlePitchSearchMode",
           "type": "assignment",
           "symbol_or_expression": "ctx->bSubMode = SAT_MODE_CSM",
@@ -416,7 +416,7 @@
       ],
       "tests": [
         {
-          "file": "tests/test_pitch_search.c",
+          "file": "project/tests/test_pitch_search.c",
           "function": "test_counter_over_16_switches_to_csm",
           "test_line_range": [
             119,
@@ -435,7 +435,7 @@
       "trace_marker": "TRACE: XX-FREQ5-2.8",
       "code_locations": [
         {
-          "file": "include/attitude_mode.h",
+          "file": "project/include/attitude_mode.h",
           "function": null,
           "type": "enum_value",
           "symbol_or_expression": "SAT_MODE_RASM",
@@ -445,7 +445,7 @@
           ]
         },
         {
-          "file": "include/attitude_mode.h",
+          "file": "project/include/attitude_mode.h",
           "function": null,
           "type": "constant",
           "symbol_or_expression": "PITCH_SEARCH_TIMEOUT_TICKS",
@@ -455,7 +455,7 @@
           ]
         },
         {
-          "file": "src/attitude_mode.c",
+          "file": "project/src/attitude_mode.c",
           "function": "Attitude_HandlePitchSearchMode",
           "type": "trace_marker_and_condition",
           "symbol_or_expression": "ctx->dwModeTime > PITCH_SEARCH_TIMEOUT_TICKS",
@@ -465,7 +465,7 @@
           ]
         },
         {
-          "file": "src/attitude_mode.c",
+          "file": "project/src/attitude_mode.c",
           "function": "Attitude_HandlePitchSearchMode",
           "type": "assignment",
           "symbol_or_expression": "ctx->bSubMode = SAT_MODE_RASM",
@@ -477,7 +477,7 @@
       ],
       "tests": [
         {
-          "file": "tests/test_pitch_search.c",
+          "file": "project/tests/test_pitch_search.c",
           "function": "test_timeout_over_5625_switches_to_rasm",
           "test_line_range": [
             135,
@@ -487,7 +487,7 @@
           "test_result": "passed"
         },
         {
-          "file": "tests/test_pitch_search.c",
+          "file": "project/tests/test_pitch_search.c",
           "function": "test_timeout_equal_5625_does_not_switch_before_increment",
           "test_line_range": [
             150,
@@ -501,3 +501,4 @@
     }
   ]
 }
+
